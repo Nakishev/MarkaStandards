@@ -344,7 +344,29 @@ Key benefits:
 
 Limitations (Community Edition / Community Build):
 
-- Pull Request decoration and `sonar.pullrequest.*` analysis are not available. Run SonarQube on the deploy pipelines (`dev`/`main`) and keep PR validation on build/test/style gates. Record this in an ADR (reference: StaffManagement `docs/adr/0001-backend-pr-sonarqube-validation.md`).
+- Pull Request decoration and `sonar.pullrequest.*` analysis are not available. Keep PR build/test/style validation and record the chosen analysis placement and enforcement in an ADR. StaffManagement `docs/adr/0001-backend-pr-sonarqube-validation.md` explains the historical PR limitation; `docs/adr/0003-sonarqube-single-master-analysis.md` supersedes it for current topology.
+
+Every upload to a project key must cover that project's complete intended source
+set. Per-service uploads to one shared key replace, rather than combine, the
+previous analysis. Use one coherent solution analysis or explicitly separate
+service keys. StaffManagement ADR 0003 records its whole-backend solution scan
+from `Infrastructure/Pipelines/marka-tech/prod/sonarqube-master-analysis.yml` once
+per `master` push; webapp analysis remains deferred.
+
+Analysis placement and gate enforcement are separate decisions. StaffManagement's
+post-merge analysis is informational and independent of deploy pipelines, as
+recorded in ADR 0003. Its maturity level is undeclared; this example neither proves
+Level 4 compliance nor defines an exception to company gate requirements. The
+Level 4 requirements above remain unchanged.
+
+Triage findings against source code and the actual rule meaning, not severity
+labels or counts alone. Separate behavioral, security and reliability defects
+from style/convention work. A green gate proves only its configured conditions,
+not that all findings are harmless. Review security hotspots independently; missing
+access is an evidence gap, not a safe disposition. Keep evidence and logging free
+of secrets and personal data. Record false positives with a reason tied to code;
+do not add ad-hoc code suppressions to lower counts. Style/rule calibration is a
+separate decision from fixing demonstrated defects.
 
 The SonarQube instance runs as a Compose stack in `marka-infrastructure/vm/sonar/`; do not run per-project instances.
 Azure DevOps Pipelines integration (using the official SonarQube tasks; the current task major is `@7`):

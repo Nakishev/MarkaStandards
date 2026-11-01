@@ -65,6 +65,7 @@ Use central package management (`Directory.Packages.props`, [template](../../con
 ## Persistence
 
 - EF Core with PostgreSQL (`Npgsql`) is the default provider. Keep exactly one provider per solution unless a migration is in progress and documented.
+- In async request handlers, await EF database operations (`FirstOrDefaultAsync`, `MaxAsync`, `SaveChangesAsync`, etc.) and pass the handler's cancellation token. This applies to database I/O, not in-memory collection operations, and does not by itself prove end-to-end request cancellation.
 - Migrations live with the persistence project; apply through `mise run migration-apply-<env>`, never by hand. Production migration scripts are generated (`migration-script-prod`) and reviewed before apply.
 - Schema snapshots for documentation are generated into `docs/generated/db-schema.md`.
 

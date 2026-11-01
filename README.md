@@ -143,7 +143,7 @@ The standards point at real implementations rather than describing them twice:
 | Practice | Reference |
 | --- | --- |
 | PR validation pipelines (.NET, webapp, conventional commits + work item check) | StaffManagement `Infrastructure/Pipelines/marka-tech/pr/` (copied to [`configs/azure-devops/`](configs/azure-devops/README.md)) |
-| ADR that records a disabled gate | StaffManagement `docs/adr/0001-backend-pr-sonarqube-validation.md` |
+| Whole-solution Sonar topology and informational gate (maturity undeclared) | StaffManagement `docs/adr/0003-sonarqube-single-master-analysis.md` (supersedes ADR 0001's historical PR limitation) |
 | Dual-scheme JWT authentication in ASP.NET Core | StaffManagement `docs/authentication-dual-scheme.md` |
 | Aspire ServiceDefaults with OpenTelemetry | StaffManagement `src/StaffManagement.Aspire/` |
 | Wide Events middleware, context, telemetry initializer | StockMate `StockMate.Infrastructure.WebAPI/Observability/` |

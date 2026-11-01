@@ -35,7 +35,7 @@ Every repository keeps its implementation planning in the repository, next to th
 
 A plan is a short markdown file with: goal, scope, files to change, test strategy, verification commands, rollout steps. Keep it to one screen where possible.
 
-Record a disabled or weakened quality gate as an ADR, not as a silent pipeline edit. Example: StaffManagement `docs/adr/0001-backend-pr-sonarqube-validation.md` explains why SonarQube runs on deploy but not on PRs. This is the standard way to "document deviations" required by [Applicability and Exceptions](../../README.md#applicability-and-exceptions).
+Record a disabled or weakened quality gate as an ADR, not as a silent pipeline edit. StaffManagement `docs/adr/0001-backend-pr-sonarqube-validation.md` explains the historical PR limitation; `docs/adr/0003-sonarqube-single-master-analysis.md` supersedes it with the current whole-solution, informational `master` analysis independent of deployment. StaffManagement's maturity level is undeclared; this reference does not classify its Level 4 compliance or change company gate requirements. This is the standard way to "document deviations" required by [Applicability and Exceptions](../../README.md#applicability-and-exceptions).
 
 ## Task Runner (mise)
 

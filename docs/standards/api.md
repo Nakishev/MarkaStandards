@@ -76,6 +76,19 @@ Example in OpenAPI specification:
 
 ```
 
+## Update targets and side-effect ordering
+
+For new or touched ID-addressed update endpoints, use the route ID as the mutation
+target. A body ID must not silently select a different entity. Preserve the owning
+API's mismatch contract; StaffManagement assigns the URL ID rather than rejecting
+a mismatch. This does not mandate a migration of untouched endpoints.
+
+Perform record-independent authorization before existence checks. Check referenced
+records and return the established missing-resource response before avoidable
+external side effects, such as uploading a file for a nonexistent person. Keep
+record-dependent authorization at its established boundary; do not move a check
+before the record it needs is available.
+
 ## Error Handling and Status Codes
 
 - Use RFC 9457 Problem Details (`application/problem+json`) as the error body: `{ type, title, status, detail, instance }` plus extensions `traceId` and `code` (a stable application error code). ASP.NET Core (`AddProblemDetails`) and FastAPI (custom exception handlers) produce this with little code.

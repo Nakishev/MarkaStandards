@@ -15,7 +15,7 @@
 - `.editorconfig` is the C# formatting source of truth for Marka projects
 - Enforces PascalCase for types and non-field members; `I` prefix for interfaces
 - All `dotnet_style_*` and `csharp_style_*` conventions pre-configured
-- StyleCop diagnostic suppressions for rules commonly disabled in Marka projects (SA1101, SA1200, SA1309, etc.)
+- StyleCop diagnostic suppressions for rules commonly disabled in Marka projects (SA1101, SA1200, SA1309, etc.), plus SA1010, which misfires on collection expressions after `??`
 - Treat C# analyzer warnings as suggestions by default; escalate to errors in CI via `<TreatWarningsAsErrors>` after analyzer baselining
 - Keep `dotnet format <sln> --verify-no-changes --severity warn --no-restore` in CI for baselined projects, but do not let import-ordering noise block PRs unless the repository has explicitly adopted a strict import-order convention
 
@@ -55,6 +55,27 @@ exit "$status"
 ```
 
 Use this exception as a baseline strategy only. New repositories may choose to enforce import ordering from day one.
+
+Prefer the full gate over `dotnet format style` alone: it also checks whitespace and fixable analyzer findings in one step. Analyzer findings print as `warning` lines and do not fail the gate; only `error` lines do. In StaffManagement (2026-11-24), 767 StyleCop and xUnit warnings printed while the gate failed only on `IMPORTS`, so an unbaselined analyzer set is no reason to fall back to `style`.
+
+## Whitespace baseline
+
+`dotnet format` rewrites the whole file it formats. In a repository that has drifted from its `.editorconfig`, every editor save or post-edit hook then adds unrelated changes to the diff. Clean the drift once:
+
+1. Commit or set aside pending work, so the reformat has its own commit.
+2. Check that the `.editorconfig` matches the code you want to keep. The VS template default `insert_final_newline = false` strips the final newline from most existing files; this template sets `true`.
+3. Measure first: `dotnet format whitespace . --folder --verify-no-changes --report <dir>` lists the files and changes without writing them.
+4. Run `dotnet format whitespace . --folder`, build, run the tests, and commit only that result (for example `style: format C# whitespace to .editorconfig`).
+5. Add the commit hash to `.git-blame-ignore-revs`; each developer enables it with `git config blame.ignoreRevsFile .git-blame-ignore-revs`.
+6. Keep it clean in CI. The full `dotnet format <sln> --verify-no-changes` gate includes whitespace. A repository that gates only `dotnet format style` should switch to it (see [CI style gate pattern](#ci-style-gate-pattern)), or at least add:
+
+```bash
+dotnet format whitespace . --folder --verify-no-changes
+```
+
+Open branches that edit C# get whitespace-only conflicts after the reformat; running the same `dotnet format whitespace . --folder` on the branch after merging clears them.
+
+StaffManagement uses this template plus project-specific StyleCop suppressions. It ran this baseline on 2026-11-24 (233 files, whitespace only), then replaced its `dotnet format style` gate with the full gate in `pr-backend-validate.yml`.
 
 ## .dockerignore notes
 

@@ -43,6 +43,8 @@ Use central package management (`Directory.Packages.props`, [template](../../con
 ## Formatting and linting
 
 - `dotnet format` is the formatter (CSharpier is retired). `dotnet format <sln> --verify-no-changes --severity warn --no-restore` is the CI gate; see the IMPORTS-filter wrapper in [`configs/csharp/README.md`](../../configs/csharp/README.md) for legacy import ordering.
+- Formatting a file rewrites all of it, not just your lines, so a repository must be clean against its `.editorconfig` before editors or hooks format whole files. Bring a legacy repository there once: run `dotnet format whitespace . --folder` in its own whitespace-only commit, list that commit in `.git-blame-ignore-revs`, and keep the CI gate on so it stays clean. The full `dotnet format <sln>` gate already checks whitespace; a repository that gates only `dotnet format style` should switch to it (or at least add `dotnet format whitespace . --folder --verify-no-changes`). Steps: [`configs/csharp/README.md`](../../configs/csharp/README.md#whitespace-baseline). Reference: StaffManagement (2026-11-24).
+- Until that baseline exists, run `dotnet format` on the changed files only (`--include <paths>`), keep the line endings that `.editorconfig` sets (LF by default), and revert any unrelated changes it makes.
 - Function length: keep methods short (StockMate `AGENTS.md` uses 50 lines as the threshold); extract before you nest.
 
 ## Web API host

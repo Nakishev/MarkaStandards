@@ -2,11 +2,11 @@
 
 ## Communication and Process Workflows
 
-For internal and managed projects, all corporate communication should occur via Marka’s self-hosted Mattermost solution. Microsoft Teams may be used instead if the team prefers it and there are no strict requirements to self-host project communications or avoid 3rd-party apps. Document the chosen tool in project documentation and ensure it aligns with customer requirements.
+**Microsoft Teams** is Marka’s official company messenger for internal and managed projects, with **Zoom** used for calls where needed. **Mattermost** (Marka’s self-hosted instance) is optional—use it when a team prefers self-hosted communication or when customer requirements prohibit third-party messaging apps. Document the chosen tool in project documentation and ensure it aligns with customer requirements.
 
 ![Mattermost Screenshot](../../Assets/Mattermost_messaging.png)
 
-For critical project workflows, configure and use automated playbooks within Mattermost, such as those for incident resolution:
+When a project uses Mattermost, configure automated playbooks for critical workflows such as incident resolution:
 
 ![Mattermost Processes Screenshot](../../Assets/Mattermost_processes.png)
 

@@ -43,7 +43,7 @@ MarkaStandards/
 │   │   ├── delivery.md             Containers, Azure, CI/CD, SonarQube, IaC, backups, project docs
 │   │   ├── security.md             Hard floors, external access, Snyk, secrets, data handling
 │   │   ├── ai-development.md       AI provider rules, Marka Agents, agent instruction files
-│   │   └── hr.md                   Onboarding and qualification tracking (Staff Management)
+│   │   └── hr.md                   Staff Management, onboarding, time, absences, skills, interviews
 │   ├── design-docs/                Design proposals (e.g. wide events adoption)
 │   └── references/                 Field references (schemas, patterns, query examples)
 │
@@ -132,7 +132,7 @@ A private or training repository that currently violates a floor records the vio
 | [Delivery](docs/standards/delivery.md) | Containerization, project documentation (ADRs, changelogs, test reports), Azure naming and governance, deployment types, CI/CD pipelines, SonarQube, scheduled maintenance pipelines, IaC, backup policy |
 | [Security](docs/standards/security.md) | Hard floors, external access, authentication, Snyk vulnerability management, secrets management, data handling |
 | [AI/LLM in Development](docs/standards/ai-development.md) | Provider rules per project type, Marka Agents operator console and software factory (Container App Jobs, work-item-to-PR flow), agent instruction files and skills |
-| [Human Resources](docs/standards/hr.md) | Onboarding, Staff Management System, skill checks |
+| [Human Resources](docs/standards/hr.md) | Staff Management platform, onboarding, time tracking and allocation, absences and holidays, benefits, qualifications, interviews |
 
 Supporting material: [Wide Events Adoption](docs/design-docs/wide-events-adoption.md) (design), [Wide Events Reference](docs/references/wide-events-reference.md) (schema and KQL), [`configs/`](configs/README.md) (templates).
 
@@ -157,6 +157,6 @@ The standards point at real implementations rather than describing them twice:
 ## Official Resources
 
 - [Official Public Site](https://marka-development.com/)
-- [Staff Management System](https://wa-staffmanagement-linux-prod.azurewebsites.net)
+- [Staff Management System](https://staff.marka-development.com)
 - [Marka Agents](https://agents.marka-development.com)
 - [Marka’s Process Standards (GitHub)](https://github.com/Nakishev/MarkaStandards)

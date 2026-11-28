@@ -131,7 +131,7 @@ A private or training repository that currently violates a floor records the vio
 | [Testing](docs/standards/testing.md) | Test types and requirements per level, coverage policy, tooling, naming |
 | [Delivery](docs/standards/delivery.md) | Containerization, project documentation (ADRs, changelogs, test reports), Azure naming and governance, deployment types, CI/CD pipelines, SonarQube, scheduled maintenance pipelines, IaC, backup policy |
 | [Security](docs/standards/security.md) | Hard floors, external access, authentication, Snyk vulnerability management, secrets management, data handling |
-| [AI/LLM in Development](docs/standards/ai-development.md) | Provider rules per project type, Marka Agents workflows, agent instruction files and skills |
+| [AI/LLM in Development](docs/standards/ai-development.md) | Provider rules per project type, Marka Agents operator console and software factory (Container App Jobs, work-item-to-PR flow), agent instruction files and skills |
 | [Human Resources](docs/standards/hr.md) | Onboarding, Staff Management System, skill checks |
 
 Supporting material: [Wide Events Adoption](docs/design-docs/wide-events-adoption.md) (design), [Wide Events Reference](docs/references/wide-events-reference.md) (schema and KQL), [`configs/`](configs/README.md) (templates).
@@ -152,6 +152,7 @@ The standards point at real implementations rather than describing them twice:
 | WIF/OIDC service connection via Terraform | marka-infrastructure `azuredevops/main.tf` |
 | Scheduled backup pipelines | marka-infrastructure `azuredevops/pipelines/` |
 | Python/FastAPI layout with uv and ruff | rag-search-engine `app/`, `pyproject.toml` |
+| Software factory (Container App Jobs, planner/worker/reviewer chain, sandbox isolation) | marka-agents `src/Marka.Agents.Scheduler/`, `infra/terraform/`, `docs/product-specs/` |
 
 ## Official Resources
 
